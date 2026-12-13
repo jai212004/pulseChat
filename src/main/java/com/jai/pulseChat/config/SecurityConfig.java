@@ -2,6 +2,7 @@ package com.jai.pulseChat.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.password4j.BcryptPassword4jPasswordEncoder;
 
@@ -9,6 +10,6 @@ import org.springframework.security.crypto.password4j.BcryptPassword4jPasswordEn
 public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder(){
-        return new BcryptPassword4jPasswordEncoder();
+        return new BCryptPasswordEncoder();
     }
 }
