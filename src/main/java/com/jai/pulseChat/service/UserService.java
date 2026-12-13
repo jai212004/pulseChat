@@ -1,5 +1,6 @@
 package com.jai.pulseChat.service;
 
+import com.jai.pulseChat.dto.LoginRequest;
 import com.jai.pulseChat.dto.SignupRequest;
 import com.jai.pulseChat.model.User;
 import com.jai.pulseChat.repository.UserRepository;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -33,5 +35,18 @@ public class UserService {
             User user = new User(username , email , passwordEncoder.encode(password));
             user.setCreatedAt(Instant.now());
         return userRepository.save(user);
+    }
+
+    public User login(LoginRequest loginRequest){
+        Optional<User> user = userRepository.findByEmail(loginRequest.email());
+        if(user.isPresent()){
+            if(passwordEncoder.matches(loginRequest.password() , user.get().getPasswordHash())){
+                return user.get();
+            }else{
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED , "wrong password");
+            }
+        }else{
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED , "Invalid email or password");
+        }
     }
 }
