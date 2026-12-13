@@ -14,6 +14,6 @@ existsByEmail(String email), returning boolean
      */
     public Optional<User> findByUsername(String username);
     public Optional<User> findByEmail(String email);
-    public Boolean existsByUsername(String username);
-    public Boolean existsByEmail(String email);
+    public boolean existsByUsername(String username);
+    public boolean existsByEmail(String email);
 }
