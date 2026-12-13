@@ -5,7 +5,6 @@ import com.jai.pulseChat.dto.UserResponse;
 import com.jai.pulseChat.model.User;
 import com.jai.pulseChat.service.UserService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
