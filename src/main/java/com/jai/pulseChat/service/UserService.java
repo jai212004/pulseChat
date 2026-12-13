@@ -1,4 +1,4 @@
-package com.jai.pulseChat.UserService;
+package com.jai.pulseChat.service;
 
 import com.jai.pulseChat.dto.SignupRequest;
 import com.jai.pulseChat.model.User;
@@ -32,7 +32,6 @@ public class UserService {
         }
             User user = new User(username , email , passwordEncoder.encode(password));
             user.setCreatedAt(Instant.now());
-            userRepository.save(user);
-        return user;
+        return userRepository.save(user);
     }
 }
