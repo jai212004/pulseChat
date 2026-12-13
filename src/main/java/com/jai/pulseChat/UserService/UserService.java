@@ -22,11 +22,17 @@ public class UserService {
 
     public User signup(SignupRequest signupRequest){
         String email = signupRequest.email();
+        String username = signupRequest.username();
+        String password = signupRequest.password();
         if(userRepository.existsByEmail(email)){
             throw new ResponseStatusException(HttpStatus.CONFLICT , "Email already in use");
         }
-            User user = new User(signupRequest.username() , signupRequest.email() , passwordEncoder.encode(signupRequest.password()));
+        if(userRepository.existsByUsername(username)){
+            throw new ResponseStatusException(HttpStatus.CONFLICT , "Username already in use");
+        }
+            User user = new User(username , email , passwordEncoder.encode(password));
             user.setCreatedAt(Instant.now());
+            userRepository.save(user);
         return user;
     }
 }
