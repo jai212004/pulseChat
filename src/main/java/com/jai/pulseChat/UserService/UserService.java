@@ -1,0 +1,32 @@
+package com.jai.pulseChat.UserService;
+
+import com.jai.pulseChat.dto.SignupRequest;
+import com.jai.pulseChat.model.User;
+import com.jai.pulseChat.repository.UserRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.Instant;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    public User signup(SignupRequest signupRequest){
+        String email = signupRequest.email();
+        if(userRepository.existsByEmail(email)){
+            throw new ResponseStatusException(HttpStatus.CONFLICT , "Email already in use");
+        }
+            User user = new User(signupRequest.username() , signupRequest.email() , passwordEncoder.encode(signupRequest.password()));
+            user.setCreatedAt(Instant.now());
+        return user;
+    }
+}
