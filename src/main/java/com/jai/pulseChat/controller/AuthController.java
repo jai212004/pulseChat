@@ -24,7 +24,7 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse signup(@RequestBody @Valid SignupRequest signupRequest){
         User user = userService.signup(signupRequest);
-        UserResponse userResponse = new UserResponse(user.getId() , user.getUsername() , user.getEmail() , Instant.now());
+        UserResponse userResponse = new UserResponse(user.getId() , user.getUsername() , user.getEmail() , user.getCreatedAt());
         return userResponse;
     }
 }
