@@ -43,7 +43,7 @@ public class UserService {
             if(passwordEncoder.matches(loginRequest.password() , user.get().getPasswordHash())){
                 return user.get();
             }else{
-                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED , "wrong password");
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED , "Invalid email or password");
             }
         }else{
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED , "Invalid email or password");

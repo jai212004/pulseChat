@@ -1,5 +1,6 @@
 package com.jai.pulseChat.controller;
 
+import com.jai.pulseChat.dto.LoginRequest;
 import com.jai.pulseChat.dto.SignupRequest;
 import com.jai.pulseChat.dto.UserResponse;
 import com.jai.pulseChat.model.User;
@@ -23,6 +24,14 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse signup(@RequestBody @Valid SignupRequest signupRequest){
         User user = userService.signup(signupRequest);
+        UserResponse userResponse = new UserResponse(user.getId() , user.getUsername() , user.getEmail() , user.getCreatedAt());
+        return userResponse;
+    }
+
+    @PostMapping("/login")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public UserResponse login(@RequestBody @Valid LoginRequest loginRequest){
+        User user = userService.login(loginRequest);
         UserResponse userResponse = new UserResponse(user.getId() , user.getUsername() , user.getEmail() , user.getCreatedAt());
         return userResponse;
     }
