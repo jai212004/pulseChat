@@ -34,7 +34,7 @@ public class AuthController {
     public LoginResponse login(@RequestBody @Valid LoginRequest loginRequest){
         User user = userService.login(loginRequest);
         UserResponse userResponse = new UserResponse(user.getId() , user.getUsername() , user.getEmail() , user.getCreatedAt());
-        String token = jwtService.generateToken(loginRequest.email());
+        String token = jwtService.generateToken(user.getEmail());
         return new LoginResponse(token , userResponse);
     }
 }
