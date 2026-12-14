@@ -1,11 +1,20 @@
 package com.jai.pulseChat.security;
 
+import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import io.jsonwebtoken.io.Decoders;
+import java.util.Base64;
 
 @Service
 public class JwtService {
-    private SecretKey key;
-    long expirationMs;
+    private final SecretKey key;
+    private final long expirationMs;
+
+    public JwtService(@Value("${jwt.secret}") String key, @Value("${jwt.expiration-ms}") long expirationMs) {
+        this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(key));
+        this.expirationMs = expirationMs;
+    }
 }
