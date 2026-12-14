@@ -6,6 +6,6 @@ import javax.crypto.SecretKey;
 
 @Service
 public class JwtService {
-    SecretKey key;
+    private SecretKey key;
     long expirationMs;
 }
