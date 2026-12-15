@@ -1,5 +1,6 @@
 package com.jai.pulseChat.security;
 
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,5 +26,10 @@ public class JwtFilter extends OncePerRequestFilter {
             return;
         }
         String token = authHeader.substring(7);
+        try{
+            String email = jwtService.extractEmail(token);
+        }catch (JwtException e){
+            filterChain.doFilter(request , response);
+        };
     }
 }
