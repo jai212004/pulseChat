@@ -1,11 +1,13 @@
 package com.jai.pulseChat.security;
 
+import com.jai.pulseChat.config.SecurityConfig;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -30,7 +32,8 @@ public class JwtFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7);
         try{
             String email = jwtService.extractEmail(token);
-            UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(email , null , List.of());
+            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(email , null , List.of());
+            SecurityContextHolder.getContext().setAuthentication(auth);
         }catch (JwtException e){
             filterChain.doFilter(request , response);
             return;
