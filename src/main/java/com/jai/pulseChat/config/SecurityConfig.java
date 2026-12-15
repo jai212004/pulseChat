@@ -15,5 +15,8 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity , JwtFilter jwtFilter) throws Exception{return httpSecurity.build();}
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity , JwtFilter jwtFilter) throws Exception{
+        httpSecurity.csrf(csrf -> csrf.disable());
+        return httpSecurity.build();
+    }
 }
