@@ -1,6 +1,5 @@
 package com.jai.pulseChat.security;
 
-import com.jai.pulseChat.config.SecurityConfig;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -38,5 +37,6 @@ public class JwtFilter extends OncePerRequestFilter {
             filterChain.doFilter(request , response);
             return;
         }
+        filterChain.doFilter(request , response);
     }
 }
