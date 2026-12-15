@@ -30,6 +30,7 @@ public class JwtFilter extends OncePerRequestFilter {
             String email = jwtService.extractEmail(token);
         }catch (JwtException e){
             filterChain.doFilter(request , response);
-        };
+            return;
+        }
     }
 }
